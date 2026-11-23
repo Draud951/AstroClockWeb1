@@ -1,0 +1,241 @@
+/* Astro Clock - web version.  The colours come from design.py (via
+   js/design.js); app.js puts them into these variables. */
+:root {
+  --bg: #FBF8F0;
+  --label: #8E2F2F;
+  --value: #14105e;
+  --picked: #C0392B;
+  --rule: #14105e;
+  --serif: Georgia, "Times New Roman", "Noto Serif", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--value);
+  font-family: var(--serif);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+
+/* ---------------------------------------------------------------- dial */
+#app { justify-content: center; }
+
+/* upright screens: the dial fills the width, the panel sits right under it,
+   and the two together are centred (--panel-h is set by app.js) */
+#dial-area {
+  flex: 0 0 auto;
+  height: min(100vw, calc(100dvh - var(--panel-h, 90px) - env(safe-area-inset-top)));
+  min-height: 0;
+  container-type: size;           /* lets the square use the free width AND height */
+  display: grid;
+  place-items: center;
+}
+
+#dial-square {
+  position: relative;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+}
+
+#dial, #parts {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#parts { overflow: visible; }
+
+/* ---------------------------------------------------------------- panel */
+#panel {
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: 24px;
+  row-gap: 5px;
+  padding: 8px 4px calc(8px + env(safe-area-inset-bottom)) 10px;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+#panel .title {
+  color: var(--label);
+  font-weight: bold;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+#panel .title.picked { color: var(--picked); }
+
+#panel .value { color: var(--value); min-width: 0; }
+
+#menu-button {
+  grid-row: 1;
+  grid-column: 3;
+  border: none;
+  background: none;
+  color: var(--value);
+  font-size: 22px;
+  line-height: 1;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+/* wide screens (phone on its side, a computer window): dial on the left,
+   panel on the right */
+@media (min-aspect-ratio: 5/4) {
+  #app { flex-direction: row; align-items: center; }
+  #dial-area { flex: 1 1 auto; height: 100%; }
+  #panel {
+    position: relative;
+    flex: 0 1 330px;
+    align-self: center;
+    border-top: none;
+    border-left: 1px solid var(--rule);
+    grid-template-columns: 1fr;
+    row-gap: 3px;
+    padding: 10px 12px 10px 18px;
+    margin-right: 6px;
+  }
+  #panel .value { margin-bottom: 12px; }
+  #panel .value:last-child { margin-bottom: 0; }
+  #menu-button { position: absolute; top: 6px; right: 0; }
+  #panel .gap { display: none; }
+}
+
+/* narrow phones: the place name may wrap; keep the titles short */
+@media (max-width: 380px) {
+  #panel { column-gap: 12px; font-size: 14px; }
+}
+
+/* ---------------------------------------------------------------- dialogs */
+dialog.sheet {
+  border: 1px solid #cfc7b4;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--value);
+  padding: 16px;
+  width: min(460px, 94vw);
+  max-height: 90dvh;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+dialog.sheet.small { width: min(360px, 94vw); }
+
+dialog::backdrop { background: rgba(20, 16, 94, 0.25); }
+
+dialog h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  color: var(--label);
+}
+
+dialog form { display: flex; flex-direction: column; gap: 10px; }
+
+dialog nav { display: flex; flex-direction: column; }
+
+dialog nav button, dialog nav .check {
+  text-align: left;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  color: var(--value);
+  padding: 11px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+dialog nav button:hover, dialog nav .check:hover { background: rgba(20, 16, 94, 0.07); }
+
+dialog nav hr { border: none; border-top: 1px solid #ddd5c2; margin: 4px 0; width: 100%; }
+
+.check { display: flex; flex-direction: row; align-items: center; gap: 10px; }
+.check input { width: 18px; height: 18px; accent-color: var(--value); }
+
+fieldset {
+  border: 1px solid #ddd5c2;
+  border-radius: 8px;
+  margin: 0;
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+legend { font-size: 13px; color: var(--label); padding: 0 4px; }
+
+fieldset.grid { display: grid; grid-template-columns: 1fr 1fr; }
+fieldset.grid label:first-of-type, fieldset.grid label:last-of-type { grid-column: 1 / -1; }
+
+label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+
+input, select, dialog button {
+  font: inherit;
+  font-size: 16px;               /* 16 px stops phones zooming into the field */
+  color: var(--value);
+}
+
+input, select {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid #c9c0ab;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.pick-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 34dvh;
+  min-height: 140px;
+  overflow-y: auto;
+  border: 1px solid #c9c0ab;
+  border-radius: 6px;
+  background: #fff;
+}
+
+#zone-dialog .pick-list { height: 52dvh; }
+
+.pick-list li {
+  padding: 8px 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #f1ede3;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pick-list li small { color: #8a8576; white-space: nowrap; }
+.pick-list li[aria-selected="true"] { background: var(--value); color: #fff; }
+.pick-list li[aria-selected="true"] small { color: #cfd0f0; }
+.pick-list .more { color: #8a8576; cursor: default; justify-content: center; }
+
+.buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+dialog .buttons button, #gps-button {
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: 1px solid #c9c0ab;
+  background: #fff;
+  cursor: pointer;
+}
+
+dialog .buttons button.primary { background: var(--value); border-color: var(--value); color: #fff; }
+
+.note { font-size: 13px; color: #6d6858; margin: 0; }

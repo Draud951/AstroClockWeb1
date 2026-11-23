@@ -1,0 +1,16 @@
+{
+  "name": "Astro Clock",
+  "short_name": "Astro Clock",
+  "description": "Clock with year ring, Moon phase, sunrise and sunset, and a second time zone.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF8F0",
+  "theme_color": "#FBF8F0",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Astro Clock</title>
+  <meta name="description" content="Clock with year ring, Moon phase, sunrise and sunset, and a second time zone.">
+  <meta name="theme-color" content="#FBF8F0">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/astronomy.browser.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main id="app">
+    <!-- The dial: the fixed artwork is painted on the canvas, the moving
+         parts are pictures in the SVG on top of it (600 x 600 points,
+         like the Illustrator artboard). -->
+    <div id="dial-area">
+      <div id="dial-square">
+        <canvas id="dial" aria-hidden="true"></canvas>
+        <svg id="parts" viewBox="0 0 600 600" role="img" aria-label="Astro Clock dial">
+          <defs id="shadow-defs"></defs>
+        </svg>
+      </div>
+    </div>
+
+    <!-- The info panel: the numbers behind the hands -->
+    <section id="panel">
+      <div class="title" id="date-title">Date</div>
+      <div class="value" id="sun-value"></div>
+      <button id="menu-button" aria-label="Menu" title="Menu">⋮</button>
+      <div class="title">Second Time Zone</div>
+      <div class="value" id="zone-value"></div>
+      <div class="gap"></div>
+      <div class="title">Moon</div>
+      <div class="value" id="moon-value"></div>
+    </section>
+  </main>
+
+  <!-- ============================== menu -->
+  <dialog id="menu" class="sheet">
+    <nav>
+      <button data-open="zone-dialog">Second Time Zone…</button>
+      <button data-open="location-dialog">Location (Sunrise / Sunset)…</button>
+      <button data-open="date-dialog">Show Date…</button>
+      <button id="today-button">Back to Today</button>
+      <hr>
+      <label class="check"><input type="checkbox" id="keep-awake"> Keep Screen On</label>
+      <button id="fullscreen-button">Full Screen</button>
+      <button id="install-button" hidden>Install App…</button>
+      <hr>
+      <button data-open="about-dialog">About</button>
+      <button class="close">Close</button>
+    </nav>
+  </dialog>
+
+  <!-- ============================== second time zone -->
+  <dialog id="zone-dialog" class="sheet">
+    <form method="dialog">
+      <h2>Second Time Zone</h2>
+      <input type="search" class="search" placeholder="Type a city or zone, e.g. Tokyo" autocomplete="off">
+      <ul class="pick-list" role="listbox"></ul>
+      <div class="buttons">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button value="ok" class="primary">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============================== location -->
+  <dialog id="location-dialog" class="sheet">
+    <form method="dialog">
+      <h2>Location for Sunrise / Sunset</h2>
+      <fieldset>
+        <legend>1. Pick a city</legend>
+        <input type="search" class="search" placeholder="Type a city, e.g. Haifa" autocomplete="off">
+        <ul class="pick-list" role="listbox"></ul>
+      </fieldset>
+      <fieldset>
+        <legend>2. …or use this phone's location</legend>
+        <button type="button" id="gps-button">Use My Location (GPS)</button>
+        <span id="gps-status" class="note"></span>
+      </fieldset>
+      <fieldset class="grid">
+        <legend>3. …or enter coordinates (Google Maps: press and hold a place)</legend>
+        <label>Name <input id="loc-name" required></label>
+        <label>Latitude <input id="loc-lat" type="number" step="any" min="-90" max="90" required></label>
+        <label>Longitude <input id="loc-lon" type="number" step="any" min="-180" max="180" required></label>
+        <label>Time zone <select id="loc-tz"></select></label>
+      </fieldset>
+      <div class="buttons">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button value="ok" class="primary">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============================== date -->
+  <dialog id="date-dialog" class="sheet small">
+    <form method="dialog">
+      <h2>Show Date</h2>
+      <p class="note">The date hands, Moon and sunrise/sunset show this date; the clock keeps the live time.</p>
+      <input type="date" id="date-input" required>
+      <div class="buttons">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button value="ok" class="primary">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============================== about -->
+  <dialog id="about-dialog" class="sheet small">
+    <form method="dialog">
+      <h2>Astro Clock</h2>
+      <p>Dial design by Eduard.</p>
+      <p class="note">Moon images: NASA's Scientific Visualization Studio (Moon Phase and Libration).
+        Astronomy: Astronomy Engine by Don Cross (MIT licence).
+        City list: astral (Apache 2.0).</p>
+      <div class="buttons"><button value="ok" class="primary">OK</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
