@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 300 300">
+  <!-- Generator: Adobe Illustrator 29.5.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 141)  -->
+  <defs>
+    <style>
+      .st0 {
+        stroke: #000;
+      }
+
+      .st0, .st1, .st2, .st3 {
+        stroke-miterlimit: 10;
+      }
+
+      .st0, .st4, .st3 {
+        fill: none;
+      }
+
+      .st0, .st5, .st6 {
+        display: none;
+      }
+
+      .st1 {
+        stroke-width: .25px;
+      }
+
+      .st1, .st7, .st5, .st2 {
+        fill: #933;
+      }
+
+      .st1, .st2, .st3 {
+        stroke: #933;
+      }
+
+      .st8 {
+        fill: #fff;
+      }
+
+      .st3 {
+        stroke-width: 2px;
+      }
+    </style>
+  </defs>
+  <g id="uuid-29cf697c-eb30-444e-a27e-86d671f85a02" class="st6">
+    <g id="uuid-8553a0fc-d882-4635-8e2f-e027e281e1c9">
+      <circle id="uuid-8ebfa89d-92b0-4b16-b309-ffaaef0f5e4c" class="st8" cx="150" cy="150" r="38.12"/>
+      <path class="st1" d="M146.97,151.84c-.04-.09-.06-.2-.06-.3l2.48-37.82c.02-.32.29-.57.61-.57s.59.25.61.57l2.48,37.82c0,.1,0,.2-.05.29l-2.91,6.19h-.25l-2.9-6.18h0ZM150,148.17c-1.01,0-1.82.82-1.82,1.82s.82,1.82,1.82,1.82,1.82-.82,1.82-1.82-.82-1.82-1.82-1.82Z"/>
+    </g>
+  </g>
+  <g id="Layer_2">
+    <g id="Day_Hand">
+      <polygon class="st2" points="150 33.63 145.24 49.65 154.76 49.65 150 33.63"/>
+      <circle id="Circle_D" class="st7" cx="150" cy="150" r="6.62"/>
+      <circle id="Circle_D1" data-name="Circle_D" class="st5" cx="150" cy="173.82" r="3.97"/>
+      <path class="st3" d="M150,44.31l.19,9.19h0v4.88c0,2.97-2.25,6.4-2.25,12.69,0,12.69,4.5,12.69,4.5,25.4,0,12.7-4.5,12.7-4.5,25.4,0,6.33,2.25,10.57,2.25,12.68,0,2.11,0-1.45,0,.03s0-.03,0-.03v.03s-.02,6.68-.02,6.68l-.35,10.14"/>
+      <circle id="Circle_D2" data-name="Circle_D" class="st0" cx="150" cy="35.98" r="9.92"/>
+      <circle id="Pivot" class="st4" cx="150" cy="150" r="132.31" fill="none" stroke="none"/>
+    </g>
+  </g>
+</svg>

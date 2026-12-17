@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="uuid-7b2e4d80-16c1-434e-8c95-28c9e6cc00f7" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 92">
+  <g id="uuid-83a2ca1a-e84d-4445-937c-c0b81eab7bf4" data-name="Moom hand">
+    <circle id="uuid-741e672b-c676-40fa-afd2-a16879300144" data-name="Pivot" cx="46" cy="46" r="46" fill="none" stroke="none"/>
+    <g>
+      <ellipse cx="46" cy="20.08" rx="3.09" ry="10.6" fill="#b3b3b3" stroke="#b3b3b3" stroke-miterlimit="10"/>
+      <path d="M46,5.38c.17,0,.31.48.35,1.15l.7,13.47c.02.43,0,.88-.07,1.22-.07.34-.17.54-.27.54h-1.4c-.11,0-.21-.2-.27-.54-.07-.34-.09-.79-.07-1.22l.7-13.47c.03-.67.18-1.15.35-1.15Z" fill="#933"/>
+    </g>
+  </g>
+</svg>
