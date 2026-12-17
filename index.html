@@ -74,6 +74,12 @@
   <dialog id="location-dialog" class="sheet">
     <form method="dialog">
       <h2>Location for Sunrise / Sunset</h2>
+      <label class="check"><input type="checkbox" id="loc-follow">
+        <span>Follow this device's time zone (now <span id="loc-follow-zone"></span>)</span></label>
+      <p class="note">On: sunrise and sunset are for the same place as the clock's time. When the
+        phone changes time zone (travel), the place changes too: the place you chose for that zone,
+        else its main city. The place you pick below becomes the place for its time zone;
+        a place in another time zone turns this off.</p>
       <fieldset>
         <legend>1. Pick a city</legend>
         <input type="search" class="search" placeholder="Type a city, e.g. Haifa" autocomplete="off">
@@ -116,7 +122,7 @@
     <form method="dialog">
       <h2>Astro Clock</h2>
       <p>Dial design by Eduard.</p>
-      <p class="note">Moon images: NASA's Scientific Visualization Studio (Moon Phase and Libration).
+      <p class="note">Moon picture: NASA's Scientific Visualization Studio (Moon Phase and Libration).
         Astronomy: Astronomy Engine by Don Cross (MIT licence).
         City list: astral (Apache 2.0).</p>
       <div class="buttons"><button value="ok" class="primary">OK</button></div>

@@ -2,7 +2,7 @@
 
 The same clock as the desktop app (`..\AstroClock`), made as a web page that
 can be **installed like an app** on an Android phone and on Windows.
-It shows the same dial, hands, Moon images and steel finish, and works
+It shows the same dial, hands, Moon pictures and steel finish, and works
 without internet once installed.
 
 ```
@@ -16,7 +16,7 @@ AstroClockWeb\
   js\astro.js            Moon, sunrise / sunset, time zones (= astro.py)
   js\design.js           MADE BY update_web.py from design.py - do not edit
   js\cities.js           MADE BY update_web.py - the city list
-  assets\                MADE BY update_web.py - dial, hands, texture, Moon images
+  assets\                MADE BY update_web.py - dial, hands, texture, Moon pictures
   icons\                 app icons
   vendor\astronomy.browser.min.js   Astronomy Engine (MIT licence)
   tools\update_web.py    copies everything over from the desktop project
@@ -37,11 +37,12 @@ or *New Window*.  PyCharm may ask for an interpreter; pick the one from
 
 ## Step 2 – (only after design changes) update from the desktop project
 
-Whenever you change `dial.svg`, a hand, `design.py` or the Moon images in the
+Whenever you change the dial, a hand, `design.py` or the Moon picture in the
 desktop project:
 
-1. In the desktop project run `tools\make_finish.py` if `check_design.py`
-   asks for it (the web app uses the same `dial_finish.png`).
+1. In the desktop project run `tools\make_finish.py` (dial) and
+   `tools\make_crescents.py` (Moon) if `check_design.py` asks for them: the web
+   app uses the same `dial.svg`, `dial_finish.png` and Moon pictures.
 2. Double-click **`update_web.bat`** (or in PyCharm's terminal:
    `..\AstroClock\.venv\Scripts\python.exe tools\update_web.py`).
 
@@ -135,6 +136,6 @@ All numbers still come from the desktop project's `design.py`:
 `update_web.py` copies them into `js\design.js`, so you only ever edit
 `design.py`.
 
-Credits: Moon images – NASA's Scientific Visualization Studio
+Credits: Moon picture – NASA's Scientific Visualization Studio
 ("Moon Phase and Libration, 2026", https://svs.gsfc.nasa.gov/5587/).
 Astronomy Engine by Don Cross (MIT).  City list from astral (Apache 2.0).

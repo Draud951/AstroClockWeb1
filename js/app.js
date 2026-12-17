@@ -9,7 +9,7 @@
 //      sunrise/sunset are recalculated
 
 import { D } from "./design.js";
-import { CITIES } from "./cities.js";
+import { CITIES, EXTRA_CITIES, ZONE_CITIES } from "./cities.js";
 import * as geo from "./geometry.js";
 import { wall, moonInfo, sunTimes, utcOffsetText, deviceZone, isValidZone } from "./astro.js";
 
@@ -24,6 +24,8 @@ const DEFAULTS = {
   zoneId: "America/Los_Angeles",
   zoneLabel: "San Jose",
   location: { name: "Hadera, Israel", lat: 32.434, lon: 34.9196, tz: "Asia/Jerusalem" },
+  followDevice: true,      // sunrise/sunset for the place of this phone's time zone
+  places: {},              // tz -> the place you chose for that zone
   keepAwake: false,
 };
 const STORE_KEY = "astroclock.settings";
@@ -109,7 +111,6 @@ function buildParts() {
   for (const name of D.STACK) {
     if (name === "dial" || name === "moon_shadow") continue;
     if (name === "moon_image") {
-      if (!D.MOON_FRAMES) continue;
       const r = D.MOON_IMAGE_DIAMETER / 2;
       const [cx, cy] = D.MOON_IMAGE_CENTRE;
       moonImage = document.createElementNS(SVG, "image");
@@ -183,14 +184,34 @@ function setAngles(angles) {
   }
 }
 
-let moonFrame = -1;
-function setMoonImage(fraction) {
+// The Moon: new_moon as the background, the lit crescents added on top.
+// The crescents are ADDED together first ("lighter"), so where two meet their
+// soft edges make exactly one full pixel - no thin dark line between them.
+const moonPictures = (() => {
+  const files = ["new_moon", ...Array.from({ length: D.MOON_CRESCENTS }, (_, i) => `crescent_${i + 1}`)];
+  return Promise.all(files.map((f) => loadImage(`assets/moon/${f}.webp`)))
+    .then(([dark, ...crescents]) => ({ dark, crescents }));
+})();
+
+let moonKey = "";
+async function setMoonImage(lit) {          // lit = e.g. [1, 2, 3]
   if (!moonImage) return;
-  const n = D.MOON_FRAMES;
-  const index = Math.round(fraction * n) % n;
-  if (index === moonFrame) return;
-  moonFrame = index;
-  moonImage.setAttribute("href", `assets/moon/phase_${String(index).padStart(2, "0")}.webp`);
+  const key = lit.join(",");
+  if (key === moonKey) return;
+  moonKey = key;
+  const { dark, crescents } = await moonPictures;
+  const n = dark.naturalWidth;
+  const bright = document.createElement("canvas");
+  bright.width = bright.height = n;
+  const b = bright.getContext("2d");
+  b.globalCompositeOperation = "lighter";                 // 1. add the crescents
+  for (const i of lit) b.drawImage(crescents[i - 1], 0, 0, n, n);
+  const moon = document.createElement("canvas");
+  moon.width = moon.height = n;
+  const m = moon.getContext("2d");
+  m.drawImage(dark, 0, 0, n, n);                          // 2. the dark Moon
+  m.drawImage(bright, 0, 0);                              //    with the crescents on it
+  if (key === moonKey) moonImage.setAttribute("href", moon.toDataURL("image/png"));
 }
 
 // ================================================================ the clock
@@ -209,7 +230,7 @@ function tick() {
   }
   const local = wall(now);
   const mw = wall(moment);
-  const loc = settings.location;
+  const loc = currentLocation();
 
   // Moon and Sun change slowly: recalculate once a minute
   const key = [mw.year, mw.month, mw.day, mw.hour, mw.minute, loc.name, loc.lat, loc.lon, loc.tz,
@@ -232,16 +253,35 @@ function tick() {
     second: geo.secondAngle(local, true),
     zone: geo.zoneAngle(zoneTime),
     year: geo.dateAngle(mw),
+    date: geo.monthDayAngle(mw),
     week: geo.weekAngle(mw),
-    moon: moonA,
     moon_hand: moonA,
     ...blades,
   });
-  setMoonImage(moon.fraction);
+  setMoonImage(geo.litCrescents(moon.fraction));
+}
+
+// The sunrise/sunset place.  "Follow this device's time zone" on: the place of
+// the zone the phone/computer is in now, so it is the same place as the time:
+//   1. the place you chose for that zone   2. a city of yours in it (Hadera, San Jose)
+//   3. the zone's main city (Asia/Tokyo -> Tokyo)   4. the saved location
+function currentLocation() {
+  return settings.followDevice ? placeForZone(deviceZone()) : settings.location;
+}
+
+function placeForZone(tz) {
+  const chosen = settings.places?.[tz];
+  if (chosen) return { ...chosen, tz };
+  if (settings.location.tz === tz) return settings.location;
+  const mine = EXTRA_CITIES.find((c) => c[3] === tz);
+  if (mine) return { name: mine[0], lat: mine[1], lon: mine[2], tz };
+  const main = ZONE_CITIES[tz];
+  if (main) return { name: main[0], lat: main[1], lon: main[2], tz };
+  return settings.location;
 }
 
 function updateInfo(moment, mw) {
-  const loc = settings.location;
+  const loc = currentLocation();
   const title = $("#date-title");
   title.textContent = `Date ${two(mw.day)} ${MONTHS[mw.month - 1]} ${mw.year}`;
   title.classList.toggle("picked", !!overrideDate);
@@ -390,6 +430,9 @@ function setupDialogs() {
     if (!name || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 ||
         Math.abs(lon) > 180 || !isValidZone(tz)) return;
     settings.location = { name, lat, lon, tz };
+    settings.places = { ...(settings.places || {}), [tz]: { name, lat, lon } };
+    // a place in another zone than the device's: show it, so stop following
+    settings.followDevice = $("#loc-follow").checked && tz === deviceZone();
     saveSettings();
     refresh();
   });
@@ -409,7 +452,10 @@ function setupDialogs() {
     "zone-dialog": () => { zonePicker.reset(); zoneDialog.showModal(); },
     "location-dialog": () => {
       cityPicker.reset();
-      fillForm(settings.location);
+      fillForm(currentLocation());
+      $("#loc-follow").checked = settings.followDevice !== false;
+      $("#loc-follow").onchange = (e) => { if (e.target.checked) fillForm(placeForZone(deviceZone())); };
+      $("#loc-follow-zone").textContent = deviceZone().replace(/_/g, " ");
       $("#gps-status").textContent = "";
       locDialog.showModal();
     },

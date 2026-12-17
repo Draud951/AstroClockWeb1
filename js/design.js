@@ -15,33 +15,41 @@ export const D = {
  "YEAR_DAYS_ON_RING": 366,
  "CLOCK_CENTRE": [
   300.0,
-  215.0
+  300.0
  ],
  "CLOCK_ZERO_DEG": 0.0,
- "SUN_CENTRE": [
-  185.0981,
-  422.0107
+ "DATE_CENTRE": [
+  300.0,
+  300.0
  ],
- "SUN_NOON_DEG": 30.0,
- "BLADE_MEETING_DEG": 225.0,
+ "DATE_DAY1_DEG": 252.5,
+ "DATE_DAY31_DEG": 107.5,
+ "SUN_CENTRE": [
+  202.0,
+  273.5
+ ],
+ "SUN_NOON_DEG": 0.0,
+ "BLADE_MEETING_DEG": 195.0,
  "BLADE_WIDTH_DEG": 30.0,
  "BLADES_PER_SIDE": 5,
  "BLADE_OVERLAP_DEG": 0.2,
  "MOON_CENTRE": [
-  414.9,
-  421.1892
+  403.0,
+  272.5
  ],
- "NEW_MOON_DEG": 150.0,
+ "NEW_MOON_DEG": 180.0,
  "MOON_IMAGE_CENTRE": [
-  414.9,
-  421.1892
+  403.0,
+  272.5
  ],
- "MOON_IMAGE_DIAMETER": 100.0,
+ "MOON_IMAGE_DIAMETER": 52.0,
+ "MOON_CRESCENTS": 8,
  "WEEK_CENTRE": [
   300.0,
-  490.0
+  300.0
  ],
- "SUNDAY_DEG": 0.0,
+ "WEEK_MONDAY_DEG": -41.0,
+ "WEEK_SUNDAY_DEG": 41.0,
  "WINDOW_BACKGROUND": "#FBF8F0",
  "PANEL_LABEL_COLOUR": "#8E2F2F",
  "PANEL_VALUE_COLOUR": "#14105e",
@@ -60,6 +68,7 @@ export const D = {
   "zone",
   "year",
   "week",
+  "date",
   "moon_hand"
  ],
  "STACK": [
@@ -74,11 +83,10 @@ export const D = {
   "rise3",
   "rise2",
   "rise1",
-  "moon",
-  "moon_shadow",
   "moon_hand",
   "moon_image",
   "week",
+  "date",
   "year",
   "zone",
   "hour",
@@ -87,78 +95,9 @@ export const D = {
  ],
  "DIAL_FILE": "assets/dial/dial.svg",
  "FINISH_FILE": "assets/dial/dial_finish.webp",
- "MOON_FRAMES": 59,
  "PARTS": {
   "hour": {
-   "file": "assets/hands/hour.svg",
-   "centre": [
-    300.0,
-    215.0
-   ],
-   "viewBox": [
-    0.0,
-    0.0,
-    210.0,
-    210.0
-   ],
-   "pivot": [
-    105.0,
-    105.0
-   ]
-  },
-  "minute": {
-   "file": "assets/hands/minute.svg",
-   "centre": [
-    300.0,
-    215.0
-   ],
-   "viewBox": [
-    0.0,
-    0.0,
-    246.0,
-    246.0
-   ],
-   "pivot": [
-    123.0,
-    123.0
-   ]
-  },
-  "second": {
-   "file": "assets/hands/second.svg",
-   "centre": [
-    300.0,
-    215.0
-   ],
-   "viewBox": [
-    0.0,
-    0.0,
-    350.0,
-    350.0
-   ],
-   "pivot": [
-    175.0,
-    175.0
-   ]
-  },
-  "zone": {
-   "file": "assets/hands/zone.svg",
-   "centre": [
-    300.0,
-    215.0
-   ],
-   "viewBox": [
-    0.0,
-    0.0,
-    314.0,
-    314.0
-   ],
-   "pivot": [
-    157.0,
-    157.0
-   ]
-  },
-  "year": {
-   "file": "assets/hands/year.svg",
+   "file": "assets/hands/hour-hand.svg",
    "centre": [
     300.0,
     300.0
@@ -166,233 +105,301 @@ export const D = {
    "viewBox": [
     0.0,
     0.0,
-    568.0,
-    568.0
+    300.0,
+    300.0
    ],
    "pivot": [
-    284.0,
-    284.0
+    150.0,
+    150.0
+   ]
+  },
+  "minute": {
+   "file": "assets/hands/minute-hand.svg",
+   "centre": [
+    300.0,
+    300.0
+   ],
+   "viewBox": [
+    0.0,
+    0.0,
+    400.0,
+    400.0
+   ],
+   "pivot": [
+    200.0,
+    200.02307966476212
+   ]
+  },
+  "second": {
+   "file": "assets/hands/second-hand.svg",
+   "centre": [
+    300.0,
+    300.0
+   ],
+   "viewBox": [
+    0.0,
+    0.0,
+    375.0,
+    375.0
+   ],
+   "pivot": [
+    187.51998929273213,
+    187.5
+   ]
+  },
+  "zone": {
+   "file": "assets/hands/second-time-zone.svg",
+   "centre": [
+    300.0,
+    300.0
+   ],
+   "viewBox": [
+    0.0,
+    0.0,
+    460.0,
+    460.0
+   ],
+   "pivot": [
+    230.0,
+    230.0
+   ]
+  },
+  "year": {
+   "file": "assets/hands/zodiac-hand.svg",
+   "centre": [
+    300.0,
+    300.0
+   ],
+   "viewBox": [
+    0.0,
+    0.0,
+    452.0,
+    452.0
+   ],
+   "pivot": [
+    226.0,
+    226.0
+   ]
+  },
+  "date": {
+   "file": "assets/hands/date-hand.svg",
+   "centre": [
+    300.0,
+    300.0
+   ],
+   "viewBox": [
+    0.0,
+    0.0,
+    300.0,
+    300.0
+   ],
+   "pivot": [
+    150.0,
+    150.0
    ]
   },
   "week": {
-   "file": "assets/hands/week.svg",
+   "file": "assets/hands/day-hand.svg",
    "centre": [
     300.0,
-    490.0
+    300.0
    ],
    "viewBox": [
     0.0,
     0.0,
-    76.0,
-    76.0
+    300.0,
+    300.0
    ],
    "pivot": [
-    38.0,
-    38.0
-   ]
-  },
-  "moon": {
-   "file": "assets/hands/moon.svg",
-   "centre": [
-    414.9,
-    421.1892
-   ],
-   "viewBox": [
-    0.0,
-    0.0,
-    134.0,
-    134.0
-   ],
-   "pivot": [
-    67.0,
-    67.0
+    150.0,
+    150.0
    ]
   },
   "moon_hand": {
-   "file": "assets/hands/moon_hand.svg",
+   "file": "assets/hands/moon-hand.svg",
    "centre": [
-    414.9,
-    421.1892
+    403.0,
+    272.5
    ],
    "viewBox": [
     0.0,
     0.0,
-    142.0,
-    142.0
+    92.0,
+    92.0
    ],
    "pivot": [
-    71.0,
-    71.0
+    46.0,
+    46.0
    ]
   },
   "set1": {
    "file": "assets/hands/set1.svg",
    "centre": [
-    185.0981,
-    422.0107
+    202.0,
+    273.5
    ],
    "viewBox": [
     0.0,
     0.0,
-    145.04,
-    145.04
+    460.0,
+    460.0
    ],
    "pivot": [
-    72.52,
-    72.52
+    132.0,
+    203.5
    ]
   },
   "set2": {
    "file": "assets/hands/set2.svg",
    "centre": [
-    185.0981,
-    422.0107
+    202.0,
+    273.5
    ],
    "viewBox": [
     0.0,
     0.0,
-    145.04,
-    145.04
+    460.0,
+    460.0
    ],
    "pivot": [
-    72.52,
-    72.52
+    132.0,
+    203.5
    ]
   },
   "set3": {
-   "file": "assets/hands/set3.svg",
+   "file": "assets/hands/set2.svg",
    "centre": [
-    185.0981,
-    422.0107
+    202.0,
+    273.5
    ],
    "viewBox": [
     0.0,
     0.0,
-    145.04,
-    145.04
+    460.0,
+    460.0
    ],
    "pivot": [
-    72.52,
-    72.52
+    132.0,
+    203.5
    ]
   },
   "set4": {
-   "file": "assets/hands/set4.svg",
+   "file": "assets/hands/set2.svg",
    "centre": [
-    185.0981,
-    422.0107
+    202.0,
+    273.5
    ],
    "viewBox": [
     0.0,
     0.0,
-    145.04,
-    145.04
+    460.0,
+    460.0
    ],
    "pivot": [
-    72.52,
-    72.52
+    132.0,
+    203.5
    ]
   },
   "set5": {
-   "file": "assets/hands/set5.svg",
+   "file": "assets/hands/set2.svg",
    "centre": [
-    185.0981,
-    422.0107
+    202.0,
+    273.5
    ],
    "viewBox": [
     0.0,
     0.0,
-    145.04,
-    145.04
+    460.0,
+    460.0
    ],
    "pivot": [
-    72.52,
-    72.52
+    132.0,
+    203.5
    ]
   },
   "rise1": {
    "file": "assets/hands/rise1.svg",
    "centre": [
-    185.0981,
-    422.0107
+    202.0,
+    273.5
    ],
    "viewBox": [
     0.0,
     0.0,
-    150.0,
-    150.0
+    82.23,
+    82.23
    ],
    "pivot": [
-    75.0,
-    75.0
+    41.11,
+    41.11
    ]
   },
   "rise2": {
    "file": "assets/hands/rise2.svg",
    "centre": [
-    185.0981,
-    422.0107
+    202.0,
+    273.5
    ],
    "viewBox": [
     0.0,
     0.0,
-    132.0,
-    132.0
+    82.23,
+    82.23
    ],
    "pivot": [
-    66.0,
-    66.0
+    41.11,
+    41.11
    ]
   },
   "rise3": {
-   "file": "assets/hands/rise3.svg",
+   "file": "assets/hands/rise2.svg",
    "centre": [
-    185.0981,
-    422.0107
+    202.0,
+    273.5
    ],
    "viewBox": [
     0.0,
     0.0,
-    132.0,
-    132.0
+    82.23,
+    82.23
    ],
    "pivot": [
-    66.0,
-    66.0
+    41.11,
+    41.11
    ]
   },
   "rise4": {
-   "file": "assets/hands/rise4.svg",
+   "file": "assets/hands/rise2.svg",
    "centre": [
-    185.0981,
-    422.0107
+    202.0,
+    273.5
    ],
    "viewBox": [
     0.0,
     0.0,
-    132.0,
-    132.0
+    82.23,
+    82.23
    ],
    "pivot": [
-    66.0,
-    66.0
+    41.11,
+    41.11
    ]
   },
   "rise5": {
-   "file": "assets/hands/rise5.svg",
+   "file": "assets/hands/rise2.svg",
    "centre": [
-    185.0981,
-    422.0107
+    202.0,
+    273.5
    ],
    "viewBox": [
     0.0,
     0.0,
-    132.0,
-    132.0
+    82.23,
+    82.23
    ],
    "pivot": [
-    66.0,
-    66.0
+    41.11,
+    41.11
    ]
   }
  }

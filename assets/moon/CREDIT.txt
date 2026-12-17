@@ -1,3 +1,3 @@
-Moon images: NASA's Scientific Visualization Studio,
+Moon picture: NASA's Scientific Visualization Studio,
 "Moon Phase and Libration, 2026" - https://svs.gsfc.nasa.gov/5587/
-Made smaller for the web by tools/update_web.py.
+Cut into crescents by the desktop project's tools/make_crescents.py.

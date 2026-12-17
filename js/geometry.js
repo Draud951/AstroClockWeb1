@@ -1,5 +1,5 @@
 // From values to hand angles - the same formulas as the desktop app's
-// astroclock/dial_geometry.py.
+// astroclock/dial_geometry.py (and the Moon crescent rule).
 //
 // Every function returns a clock angle in degrees: 0 = 12 o'clock
 // (straight up), increasing CLOCKWISE.  SVG's rotate() turns the same way.
@@ -47,9 +47,15 @@ export function dateAngle(w) {             // jumps one step at midnight
   return mod360(D.YEAR_ZERO_DEG + (yearDayIndex(w.year, w.month, w.day) - YEAR_ZERO_INDEX) * YEAR_STEP_DEG);
 }
 
+// ------------------------------------------------------------ date dial
+export function monthDayAngle(w) {         // 1 at DATE_DAY1_DEG ... 31 at DATE_DAY31_DEG; back to 1 each month
+  return mod360(D.DATE_DAY1_DEG + (w.day - 1) * (D.DATE_DAY31_DEG - D.DATE_DAY1_DEG) / 30);
+}
+
 // ------------------------------------------------------------ week
-export function weekAngle(w) {             // SUN at SUNDAY_DEG, then MON, TUE ... clockwise
-  return mod360(D.SUNDAY_DEG + w.weekday * 360 / 7);
+export function weekAngle(w) {             // MON at WEEK_MONDAY_DEG ... SUN at WEEK_SUNDAY_DEG
+  const index = (w.weekday + 6) % 7;       // Monday = 0 ... Sunday = 6
+  return mod360(D.WEEK_MONDAY_DEG + index * (D.WEEK_SUNDAY_DEG - D.WEEK_MONDAY_DEG) / 6);
 }
 
 // ------------------------------------------------------------ sunrise / sunset blades
@@ -81,6 +87,17 @@ export function bladeAngles(sunrise, sunset) {
 }
 
 // ------------------------------------------------------------ moon
-export function moonAngle(fraction) {      // one turn per lunation; new moon at NEW_MOON_DEG
+export function moonAngle(fraction) {      // Moon hand: one turn per lunation; new moon at NEW_MOON_DEG
   return mod360(D.NEW_MOON_DEG + fraction * 360);
+}
+
+// The bright crescents of the Moon picture (1 = right ... 8 = left), e.g. [1, 2, 3]:
+// waxing 1, 1-2 ... 1-8 (full), waning 2-8 ... 8, then none.
+const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+export function litCrescents(fraction, count = D.MOON_CRESCENTS) {
+  if (fraction <= 0.5) {
+    return range(1, Math.min(count, Math.floor(fraction / 0.5 * count + 0.5)));
+  }
+  const dark = Math.min(count, Math.floor((fraction - 0.5) / 0.5 * count + 0.5));
+  return range(dark + 1, count);
 }
