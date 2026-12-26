@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="uuid-84680ada-02d4-4f45-84bf-50e56ef76b78" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 460 460">
+  <!-- Generator: Adobe Illustrator 29.5.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 141)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #dedfe1;
+        stroke: #193254;
+        stroke-miterlimit: 10;
+      }
+
+      .st1 {
+        fill: none;
+      }
+    </style>
+  </defs>
+  <g id="uuid-fff10459-739e-407b-902a-4d7d90337f7d">
+    <g id="uuid-053da2d8-7118-4587-8a8b-1250f7d18491">
+      <polygon class="st0" points="230.3 57.6 231.4 61.7 233.2 60.8 233.3 62.7 235.2 62.9 234.4 64.5 237 65.6 234.4 66.5 234.9 68.3 233.2 68.3 233.1 70.1 231.4 69.3 230.3 73.4 229.2 69.3 227.2 70.2 227.3 68.3 225.3 68.2 226.2 66.5 223 65.5 226.2 64.5 225.2 62.8 227.3 62.7 227.4 61 229.2 61.7 230.3 57.6"/>
+      <circle id="Pivot" class="st1" cx="230" cy="230" r="200" fill="none" stroke="none"/>
+    </g>
+  </g>
+</svg>

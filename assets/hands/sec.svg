@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="uuid-590cc816-bfc0-42b1-8c29-833bdc5270d5" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 375 375">
+  <!-- Generator: Adobe Illustrator 29.5.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 141)  -->
+  <defs>
+    <style>
+      .st0, .st1 {
+        fill: #b99a58;
+        stroke: #b99a58;
+      }
+
+      .st0, .st1, .st2 {
+        stroke-miterlimit: 10;
+      }
+
+      .st3 {
+        fill: none;
+      }
+
+      .st1 {
+        stroke-width: .5px;
+      }
+
+      .st2 {
+        fill: #140a55;
+        stroke: #140a55;
+      }
+    </style>
+  </defs>
+  <g id="uuid-3f73e7f5-2240-422b-8d3d-e1092f5807f6">
+    <g id="uuid-4f03e032-0bba-4ad7-b9ca-a8d7c73572bc">
+      <path class="st0" d="M183.8,191c-1.9-2.1-1.8-5.3.2-7.2s5.3-1.8,7.2.2,1.8,5.3-.2,7.2-5.3,1.8-7.2-.2Z"/>
+      <path class="st0" d="M191.3,217.5c0,2.1-1.7,3.8-3.8,3.8s-3.8-1.7-3.8-3.8,1.7-3.8,3.8-3.8,3.8,1.7,3.8,3.8Z"/>
+      <polygon class="st1" points="187.5 35 186.2 179.7 186.8 218.2 188.1 218.2 188.8 179.7 187.5 35"/>
+      <path class="st2" d="M186.2,186.1c-.8.7-.8,1.9,0,2.6s1.9.8,2.6,0c.8-.7.8-1.9,0-2.6-.7-.8-1.9-.8-2.6,0Z"/>
+      <path id="Pivot" class="st3" d="M0,187.4c0,103.6,84,187.6,187.5,187.6s187.5-84.2,187.5-187.6S291,0,187.5,0,0,83.9,0,187.4Z" fill="none" stroke="none"/>
+    </g>
+  </g>
+</svg>
