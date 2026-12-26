@@ -2,7 +2,7 @@
 // clock opens instantly and works without internet.
 // VERSION and FILES are filled in by tools/update_web.py - run it before publishing.
 
-const VERSION = "d9186dde79";
+const VERSION = "eec577c8eb";
 const FILES = [
   "./",
   "./assets/dial/dial.svg",

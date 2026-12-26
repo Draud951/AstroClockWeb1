@@ -59,6 +59,13 @@ root.setProperty("--rule", D.PANEL_RULE_COLOUR);
 const canvas = $("#dial");
 const square = $("#dial-square");
 
+// Show the round dial only, edge to edge: the part of the artboard within
+// DIAL_RADIUS (+ DIAL_MARGIN) of YEAR_CENTRE, as in the desktop app.
+const VIEW_R = D.DIAL_RADIUS ? D.DIAL_RADIUS + (D.DIAL_MARGIN || 0) : D.ARTBOARD_WIDTH / 2;
+const VIEW = D.DIAL_RADIUS
+  ? [D.YEAR_CENTRE[0] - VIEW_R, D.YEAR_CENTRE[1] - VIEW_R, 2 * VIEW_R, 2 * VIEW_R]
+  : [0, 0, D.ARTBOARD_WIDTH, D.ARTBOARD_HEIGHT];
+
 function loadImage(src) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -84,16 +91,20 @@ async function paintDial() {
   const g = off.getContext("2d");
   g.imageSmoothingEnabled = true;
   g.imageSmoothingQuality = "high";
-  g.drawImage(dial, 0, 0, size, size);                     // 1. vectors, sharp
+  const s = size / VIEW[2];                                  // pixels per point
+  const x = -VIEW[0] * s, y = -VIEW[1] * s;                  // the whole artboard, shifted
+  const w = D.ARTBOARD_WIDTH * s, h = D.ARTBOARD_HEIGHT * s;
+  const full = [Math.round(w), Math.round(h)];
+  g.drawImage(dial, x, y, w, h);                             // 1. vectors, sharp
   if (texture) {
     let tex = texture;
     try {                                                    // smooth shrink, no shimmer
-      tex = await createImageBitmap(texture, { resizeWidth: size, resizeHeight: size, resizeQuality: "high" });
+      tex = await createImageBitmap(texture, { resizeWidth: full[0], resizeHeight: full[1], resizeQuality: "high" });
     } catch { /* older browsers: drawImage shrinks it */ }
     g.globalCompositeOperation = "multiply";                 // 2. steel over paper
-    g.drawImage(tex, 0, 0, size, size);
+    g.drawImage(tex, x, y, w, h);
     g.globalCompositeOperation = "destination-in";           // keep the dial's outline
-    g.drawImage(dial, 0, 0, size, size);
+    g.drawImage(dial, x, y, w, h);
   }
   canvas.width = canvas.height = size;
   canvas.getContext("2d").drawImage(off, 0, 0);
@@ -102,6 +113,7 @@ async function paintDial() {
 
 // ================================================================ moving parts
 const svg = $("#parts");
+svg.setAttribute("viewBox", VIEW.join(" "));
 const defs = $("#shadow-defs");
 const parts = {};                    // name -> <g> that turns
 let moonImage = null;
@@ -163,7 +175,7 @@ function buildParts() {
 function updateShadows() {
   if (!D.HAND_SHADOW) return;
   const [blur, dx, dy, darkness] = D.HAND_SHADOW;
-  const k = D.ARTBOARD_WIDTH / Math.max(1, square.getBoundingClientRect().width);   // points per pixel
+  const k = VIEW[2] / Math.max(1, square.getBoundingClientRect().width);   // points per pixel
   for (const s of defs.querySelectorAll("feDropShadow")) {
     s.setAttribute("dx", (dx * k).toFixed(3));
     s.setAttribute("dy", (dy * k).toFixed(3));

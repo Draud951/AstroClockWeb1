@@ -129,7 +129,7 @@ def step_artwork(D):
 
 def step_design_js(D, parts, finish):
     say("3. js/design.js")
-    keys = ["ARTBOARD_WIDTH", "ARTBOARD_HEIGHT",
+    keys = ["ARTBOARD_WIDTH", "ARTBOARD_HEIGHT", "DIAL_RADIUS", "DIAL_MARGIN",
             "YEAR_CENTRE", "YEAR_ZERO_DATE", "YEAR_ZERO_DEG", "YEAR_DAYS_ON_RING",
             "CLOCK_CENTRE", "CLOCK_ZERO_DEG",
             "DATE_CENTRE", "DATE_DAY1_DEG", "DATE_DAY31_DEG",

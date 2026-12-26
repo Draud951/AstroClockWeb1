@@ -3,6 +3,8 @@
 export const D = {
  "ARTBOARD_WIDTH": 600.0,
  "ARTBOARD_HEIGHT": 600.0,
+ "DIAL_RADIUS": 202.0,
+ "DIAL_MARGIN": 2.0,
  "YEAR_CENTRE": [
   300.0,
   300.0
