@@ -69,11 +69,8 @@ html, body {
   line-height: 1.25;
 }
 
-#panel .title {
+#panel .title {                 /* same font and colour as the values */
   color: var(--label);
-  font-weight: bold;
-  font-variant: small-caps;
-  letter-spacing: 0.06em;
   white-space: nowrap;
 }
 

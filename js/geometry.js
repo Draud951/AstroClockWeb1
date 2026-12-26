@@ -53,9 +53,10 @@ export function monthDayAngle(w) {         // 1 at DATE_DAY1_DEG ... 31 at DATE_
 }
 
 // ------------------------------------------------------------ week
-export function weekAngle(w) {             // MON at WEEK_MONDAY_DEG ... SUN at WEEK_SUNDAY_DEG
-  const index = (w.weekday + 6) % 7;       // Monday = 0 ... Sunday = 6
-  return mod360(D.WEEK_MONDAY_DEG + index * (D.WEEK_SUNDAY_DEG - D.WEEK_MONDAY_DEG) / 6);
+export function weekAngle(w) {             // WEEK_FIRST_DAY at WEEK_FIRST_DEG ... the last day at WEEK_LAST_DEG
+  const monday0 = (w.weekday + 6) % 7;     // Monday = 0 ... Sunday = 6
+  const index = (monday0 - D.WEEK_FIRST_DAY + 7) % 7;
+  return mod360(D.WEEK_FIRST_DEG + index * (D.WEEK_LAST_DEG - D.WEEK_FIRST_DEG) / 6);
 }
 
 // ------------------------------------------------------------ sunrise / sunset blades

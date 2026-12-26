@@ -2,23 +2,23 @@
 // clock opens instantly and works without internet.
 // VERSION and FILES are filled in by tools/update_web.py - run it before publishing.
 
-const VERSION = "39e092d951";
+const VERSION = "d9186dde79";
 const FILES = [
   "./",
   "./assets/dial/dial.svg",
   "./assets/dial/dial_finish.webp",
   "./assets/hands/date-hand.svg",
-  "./assets/hands/day-hand.svg",
-  "./assets/hands/hour-hand.svg",
-  "./assets/hands/minute-hand.svg",
-  "./assets/hands/moon-hand.svg",
+  "./assets/hands/h-hand.svg",
+  "./assets/hands/m-hand.svg",
+  "./assets/hands/moon.svg",
   "./assets/hands/rise1.svg",
   "./assets/hands/rise2.svg",
-  "./assets/hands/second-hand.svg",
-  "./assets/hands/second-time-zone.svg",
+  "./assets/hands/sec.svg",
   "./assets/hands/set1.svg",
   "./assets/hands/set2.svg",
-  "./assets/hands/zodiac-hand.svg",
+  "./assets/hands/time-zone.svg",
+  "./assets/hands/week-hand.svg",
+  "./assets/hands/zodiac.svg",
   "./assets/moon/crescent_1.webp",
   "./assets/moon/crescent_2.webp",
   "./assets/moon/crescent_3.webp",

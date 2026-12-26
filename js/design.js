@@ -22,11 +22,11 @@ export const D = {
   300.0,
   300.0
  ],
- "DATE_DAY1_DEG": 252.5,
- "DATE_DAY31_DEG": 107.5,
+ "DATE_DAY1_DEG": 247.5,
+ "DATE_DAY31_DEG": 112.5,
  "SUN_CENTRE": [
-  202.0,
-  273.5
+  220.0,
+  280.0
  ],
  "SUN_NOON_DEG": 0.0,
  "BLADE_MEETING_DEG": 195.0,
@@ -34,13 +34,13 @@ export const D = {
  "BLADES_PER_SIDE": 5,
  "BLADE_OVERLAP_DEG": 0.2,
  "MOON_CENTRE": [
-  403.0,
-  272.5
+  380.0,
+  280.0
  ],
  "NEW_MOON_DEG": 180.0,
  "MOON_IMAGE_CENTRE": [
-  403.0,
-  272.5
+  380.0,
+  280.0
  ],
  "MOON_IMAGE_DIAMETER": 52.0,
  "MOON_CRESCENTS": 8,
@@ -48,10 +48,11 @@ export const D = {
   300.0,
   300.0
  ],
- "WEEK_MONDAY_DEG": -41.0,
- "WEEK_SUNDAY_DEG": 41.0,
+ "WEEK_FIRST_DAY": 6,
+ "WEEK_FIRST_DEG": -37.63,
+ "WEEK_LAST_DEG": 37.63,
  "WINDOW_BACKGROUND": "#FBF8F0",
- "PANEL_LABEL_COLOUR": "#8E2F2F",
+ "PANEL_LABEL_COLOUR": "#14105e",
  "PANEL_VALUE_COLOUR": "#14105e",
  "PANEL_DATE_PICKED_COLOUR": "#C0392B",
  "PANEL_RULE_COLOUR": "#14105e",
@@ -97,7 +98,7 @@ export const D = {
  "FINISH_FILE": "assets/dial/dial_finish.webp",
  "PARTS": {
   "hour": {
-   "file": "assets/hands/hour-hand.svg",
+   "file": "assets/hands/h-hand.svg",
    "centre": [
     300.0,
     300.0
@@ -105,16 +106,16 @@ export const D = {
    "viewBox": [
     0.0,
     0.0,
-    300.0,
-    300.0
+    270.1,
+    270.1
    ],
    "pivot": [
-    150.0,
-    150.0
+    135.0,
+    135.0
    ]
   },
   "minute": {
-   "file": "assets/hands/minute-hand.svg",
+   "file": "assets/hands/m-hand.svg",
    "centre": [
     300.0,
     300.0
@@ -122,16 +123,16 @@ export const D = {
    "viewBox": [
     0.0,
     0.0,
-    400.0,
-    400.0
+    320.0,
+    320.0
    ],
    "pivot": [
-    200.0,
-    200.02307966476212
+    159.99999999999997,
+    159.99999999999997
    ]
   },
   "second": {
-   "file": "assets/hands/second-hand.svg",
+   "file": "assets/hands/sec.svg",
    "centre": [
     300.0,
     300.0
@@ -143,12 +144,12 @@ export const D = {
     375.0
    ],
    "pivot": [
-    187.51998929273213,
+    187.5,
     187.5
    ]
   },
   "zone": {
-   "file": "assets/hands/second-time-zone.svg",
+   "file": "assets/hands/time-zone.svg",
    "centre": [
     300.0,
     300.0
@@ -165,7 +166,7 @@ export const D = {
    ]
   },
   "year": {
-   "file": "assets/hands/zodiac-hand.svg",
+   "file": "assets/hands/zodiac.svg",
    "centre": [
     300.0,
     300.0
@@ -173,12 +174,12 @@ export const D = {
    "viewBox": [
     0.0,
     0.0,
-    452.0,
-    452.0
+    400.0,
+    400.0
    ],
    "pivot": [
-    226.0,
-    226.0
+    200.0,
+    200.0
    ]
   },
   "date": {
@@ -190,16 +191,16 @@ export const D = {
    "viewBox": [
     0.0,
     0.0,
-    300.0,
-    300.0
+    200.0,
+    200.0
    ],
    "pivot": [
-    150.0,
-    150.0
+    100.0,
+    100.0
    ]
   },
   "week": {
-   "file": "assets/hands/day-hand.svg",
+   "file": "assets/hands/week-hand.svg",
    "centre": [
     300.0,
     300.0
@@ -207,19 +208,19 @@ export const D = {
    "viewBox": [
     0.0,
     0.0,
-    300.0,
-    300.0
+    200.0,
+    200.0
    ],
    "pivot": [
-    150.0,
-    150.0
+    100.0,
+    100.0
    ]
   },
   "moon_hand": {
-   "file": "assets/hands/moon-hand.svg",
+   "file": "assets/hands/moon.svg",
    "centre": [
-    403.0,
-    272.5
+    380.0,
+    280.0
    ],
    "viewBox": [
     0.0,
@@ -235,171 +236,171 @@ export const D = {
   "set1": {
    "file": "assets/hands/set1.svg",
    "centre": [
-    202.0,
-    273.5
+    220.0,
+    280.0
    ],
    "viewBox": [
     0.0,
     0.0,
-    460.0,
-    460.0
+    85.0,
+    85.0
    ],
    "pivot": [
-    132.0,
-    203.5
+    42.5,
+    42.5
    ]
   },
   "set2": {
    "file": "assets/hands/set2.svg",
    "centre": [
-    202.0,
-    273.5
+    220.0,
+    280.0
    ],
    "viewBox": [
     0.0,
     0.0,
-    460.0,
-    460.0
+    85.0,
+    85.0
    ],
    "pivot": [
-    132.0,
-    203.5
+    42.5,
+    42.5
    ]
   },
   "set3": {
    "file": "assets/hands/set2.svg",
    "centre": [
-    202.0,
-    273.5
+    220.0,
+    280.0
    ],
    "viewBox": [
     0.0,
     0.0,
-    460.0,
-    460.0
+    85.0,
+    85.0
    ],
    "pivot": [
-    132.0,
-    203.5
+    42.5,
+    42.5
    ]
   },
   "set4": {
    "file": "assets/hands/set2.svg",
    "centre": [
-    202.0,
-    273.5
+    220.0,
+    280.0
    ],
    "viewBox": [
     0.0,
     0.0,
-    460.0,
-    460.0
+    85.0,
+    85.0
    ],
    "pivot": [
-    132.0,
-    203.5
+    42.5,
+    42.5
    ]
   },
   "set5": {
    "file": "assets/hands/set2.svg",
    "centre": [
-    202.0,
-    273.5
+    220.0,
+    280.0
    ],
    "viewBox": [
     0.0,
     0.0,
-    460.0,
-    460.0
+    85.0,
+    85.0
    ],
    "pivot": [
-    132.0,
-    203.5
+    42.5,
+    42.5
    ]
   },
   "rise1": {
    "file": "assets/hands/rise1.svg",
    "centre": [
-    202.0,
-    273.5
+    220.0,
+    280.0
    ],
    "viewBox": [
     0.0,
     0.0,
-    82.23,
-    82.23
+    85.0,
+    85.0
    ],
    "pivot": [
-    41.11,
-    41.11
+    42.5,
+    42.5
    ]
   },
   "rise2": {
    "file": "assets/hands/rise2.svg",
    "centre": [
-    202.0,
-    273.5
+    220.0,
+    280.0
    ],
    "viewBox": [
     0.0,
     0.0,
-    82.23,
-    82.23
+    85.0,
+    85.0
    ],
    "pivot": [
-    41.11,
-    41.11
+    42.5,
+    42.5
    ]
   },
   "rise3": {
    "file": "assets/hands/rise2.svg",
    "centre": [
-    202.0,
-    273.5
+    220.0,
+    280.0
    ],
    "viewBox": [
     0.0,
     0.0,
-    82.23,
-    82.23
+    85.0,
+    85.0
    ],
    "pivot": [
-    41.11,
-    41.11
+    42.5,
+    42.5
    ]
   },
   "rise4": {
    "file": "assets/hands/rise2.svg",
    "centre": [
-    202.0,
-    273.5
+    220.0,
+    280.0
    ],
    "viewBox": [
     0.0,
     0.0,
-    82.23,
-    82.23
+    85.0,
+    85.0
    ],
    "pivot": [
-    41.11,
-    41.11
+    42.5,
+    42.5
    ]
   },
   "rise5": {
    "file": "assets/hands/rise2.svg",
    "centre": [
-    202.0,
-    273.5
+    220.0,
+    280.0
    ],
    "viewBox": [
     0.0,
     0.0,
-    82.23,
-    82.23
+    85.0,
+    85.0
    ],
    "pivot": [
-    41.11,
-    41.11
+    42.5,
+    42.5
    ]
   }
  }
